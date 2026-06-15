@@ -1,8 +1,7 @@
 import joblib
 import numpy as np
 
-
-# Load trained artifacts
+# Load trained model and scaler
 model = joblib.load("models/model.pkl")
 scaler = joblib.load("models/scaler.pkl")
 
@@ -18,7 +17,7 @@ def predict_cancer(input_data):
         dict
     """
 
-    # Convert to numpy array
+    # Convert input to numpy array
     input_array = np.array(input_data).reshape(1, -1)
 
     # Scale input
@@ -27,20 +26,23 @@ def predict_cancer(input_data):
     # Prediction
     prediction = model.predict(input_scaled)[0]
 
-    # Probability
-    probability = model.predict_proba(input_scaled)[0][1]
+    # Probabilities
+    probabilities = model.predict_proba(input_scaled)[0]
 
-    # Risk category
-    if probability < 0.30:
+    # Probability of malignant class
+    malignant_probability = probabilities[1]
+
+    # Risk Level
+    if malignant_probability < 0.30:
         risk_level = "Low Risk"
-    elif probability < 0.70:
+    elif malignant_probability < 0.70:
         risk_level = "Moderate Risk"
     else:
         risk_level = "High Risk"
 
     result = {
         "prediction": "Malignant" if prediction == 1 else "Benign",
-        "probability": round(probability * 100, 2),
+        "probability": round(malignant_probability * 100, 2),
         "risk_level": risk_level
     }
 

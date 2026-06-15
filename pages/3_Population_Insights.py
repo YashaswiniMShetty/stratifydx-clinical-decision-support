@@ -2,6 +2,15 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+def load_css():
+    with open("assets/custom.css") as f:
+        st.markdown(
+            f"<style>{f.read()}</style>",
+            unsafe_allow_html=True
+        )
+
+load_css()
+
 st.set_page_config(
     page_title="Population Insights",
     layout="wide"
@@ -72,6 +81,7 @@ st.plotly_chart(
 
 st.divider()
 
+
 # Mean Radius Analysis
 if "mean radius" in df.columns:
 
@@ -104,7 +114,6 @@ if "mean area" in df.columns:
         use_container_width=True
     )
 
-st.divider()
 
 st.info("""
 These visualizations help identify trends and patterns

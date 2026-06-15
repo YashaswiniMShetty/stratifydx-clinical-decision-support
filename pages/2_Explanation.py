@@ -2,6 +2,15 @@ import streamlit as st
 import pandas as pd
 import joblib
 
+def load_css():
+    with open("assets/custom.css") as f:
+        st.markdown(
+            f"<style>{f.read()}</style>",
+            unsafe_allow_html=True
+        )
+
+load_css()
+
 st.set_page_config(
     page_title="Prediction Explanation",
     layout="wide"
